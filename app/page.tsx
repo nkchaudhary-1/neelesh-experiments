@@ -80,7 +80,7 @@ export default function HomePage() {
                   <div
                     className={cn(
                       'cell order-2 flex flex-col justify-between gap-10 py-8 md:py-10 lg:order-1',
-                      siteConfig.showImages ? 'lg:col-span-5' : 'lg:col-span-12',
+                      siteConfig.showCovers ? 'lg:col-span-5' : 'lg:col-span-12',
                     )}
                   >
                     <div className="flex flex-col gap-5">
@@ -97,7 +97,7 @@ export default function HomePage() {
                       <ArrowUpRight className="nudge-ne text-base" />
                     </span>
                   </div>
-                  {siteConfig.showImages ? (
+                  {siteConfig.showCovers ? (
                     <div className="cell order-1 p-0 lg:order-2 lg:col-span-7">
                       <ExperimentVisual
                         cover={featured.cover}

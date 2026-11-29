@@ -16,7 +16,7 @@ function load(): Collection {
       resolveAsset: resolveAssetFromDisk,
     }),
   )
-  return buildCollection(siteConfig.showImages ? entries : entries.map(withoutCover), {
+  return buildCollection(siteConfig.showCovers ? entries : entries.map(withoutCover), {
     // Drafts are previewable locally and never reach a production build.
     includeDrafts: process.env.NODE_ENV !== 'production',
     categories: categoryDefinitions,

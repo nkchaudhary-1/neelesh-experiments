@@ -158,7 +158,7 @@ export default async function ExperimentPage({ params }: Props) {
           ) : null
         }
         visual={
-          siteConfig.showImages ? (
+          siteConfig.showCovers ? (
             <ExperimentVisual
               cover={experiment.cover}
               id={experiment.id}

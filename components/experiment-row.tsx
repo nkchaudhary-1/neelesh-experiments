@@ -53,7 +53,7 @@ export function ExperimentRow({
         <div
           className={cn(
             'grid grid-cols-1',
-            siteConfig.showImages
+            siteConfig.showCovers
               ? 'lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)_minmax(0,15rem)_5.5rem]'
               : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,15rem)_5.5rem]',
           )}

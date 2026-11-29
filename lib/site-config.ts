@@ -32,9 +32,13 @@ export const siteConfig = {
    */
   analytics: false,
   /**
-   * false: no entry images anywhere. Covers become type-led plates, in-article images and
-   * their captions are left out, and no image file is loaded.
-   * true: show the cover and detail images that live in each entry folder.
+   * true: show each entry's cover on the home page, the directory and the entry hero.
+   * false: no covers; cards and heroes are text only.
+   */
+  showCovers: true,
+  /**
+   * false: leave out the images and captions inside entry articles (the detail images).
+   * true: show them. Covers are controlled separately by showCovers.
    */
   showImages: false,
   /** An empty visual block in every page's hero banner, until real visuals exist. */

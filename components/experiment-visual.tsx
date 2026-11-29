@@ -28,7 +28,7 @@ export function ExperimentVisual({
   className?: string
 }) {
   // With images off the area is removed, not replaced by an empty plate.
-  if (!siteConfig.showImages) return null
+  if (!siteConfig.showCovers) return null
 
   return (
     <div
