@@ -15,7 +15,7 @@ tags:
   - "Curation"
 description: "A responsive-web prototype that redesigns fashion discovery around taste instead of discount, with every backend step simulated and labelled."
 cover: "./cover-screens.webp"
-coverAlt: "Screenshots of the Nykaa Fashion redesign prototype: the Women product listing in front of the Festive & Wedding edit. The garment imagery is generated, and checkout is simulated."
+coverAlt: "Screenshots of a later design of the Nykaa Fashion redesign prototype: the Tops & Tees listing in front of the home page hero. The model pictures are AI-generated, and checkout is simulated."
 featured: false
 demoUrl: ""
 githubUrl: "https://github.com/nkchaudhary-1/NykaaFashion"
@@ -26,7 +26,7 @@ stack:
   - "Tailwind CSS"
   - "Framer Motion"
   - "Playwright"
-updated: ""
+updated: "2026-12-01"
 draft: false
 ogImage: ""
 ---
@@ -57,6 +57,8 @@ The build followed the order in the brief: foundation, discovery, product pages,
 
 No photo host was reachable, so a procedural art engine in the repository draws the imagery from the catalogue data: product shots in 25 kinds and 47 editorial scenes with shoppable pins. Each image is a file, so a photograph with the same name can replace it without code changes.
 
+That is the version on the repository's default branch. A later design, on the `claude/nykaa-fashion-staging` branch and shown on the cover, keeps the same product, follows screenshots of the live Nykaa Fashion site for its look and wording, and replaces the drawn imagery with 190 AI-generated pictures that I made. When it is hosted it sits behind a password, so it has no public link.
+
 A reviewer panel in the prototype lets me force an intent state, add latency, fail the next request, hide a home module, read the event log and reset everything.
 
 ## Result
@@ -67,9 +69,10 @@ A working prototype in a public repository. According to its own status file, a 
 
 - Tooling caught most of the problems. The overflow scan found 32 layout issues on its first run, mostly grids that stretched past the screen.
 - A listing page that computes its results after the page loads is much slower on a throttled phone. The repository's own measurement is about 3.2 seconds for the largest paint, against about 1.0 second on pages whose hero is in the HTML.
-- Some of the generated imagery is crude. Footwear and jewellery are stylised, and kids and men are proportion changes, not separate constructions.
+- In the default-branch version, some of the generated imagery is crude. Footwear and jewellery are stylised, and kids and men are proportion changes, not separate constructions.
+- The AI-generated pictures in the later design make it read like a real store, but they are generated images and not photographs, and every product is still sample data.
 - Not done: a manual screen-reader pass and a real-device touch pass. Automated checks are not an accessibility audit.
 
 ## Notes
 
-This is an independent design exercise and is not affiliated with or endorsed by Nykaa. The label names from the brief are used as named, and everything else is fictional. Checkout, payments, sign-in, orders and tracking are simulated.
+This is an independent design exercise and is not affiliated with or endorsed by Nykaa. The label names from the brief are used as named, and everything else is fictional. The later design also uses the Nykaa Fashion wordmark and real label names such as Nykd by Nykaa and Vero Moda, as the live site shows them; its products, prices, stories and people are still sample data. Checkout, payments, sign-in, orders and tracking are simulated.
