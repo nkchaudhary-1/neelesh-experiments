@@ -1,7 +1,7 @@
 # AI Playground deck
 
 - **Status:** Building (site entry). Event date and hosting Unknown / Needs Review.
-- **Live URL:** https://neelesh-experiments.vercel.app/demos/ai-playground-deck (the deck titled "Exploration with AI", 12 slides, hosted by this site from 2026-12-01). It replaces the claude.ai artifact link added on 2026-11-27, which read as private to the owner's account. The GitHub repository holds a different, blue 13-slide version; the black one is not in the repository.
+- **Live URL:** https://neelesh-experiments.vercel.app/demos/ai-playground-deck (the blue "Welcome to the AI Playground" deck, 13 slides, copied from the GitHub repository at commit 4f9c862 and hosted by this site from 2026-12-01). It replaces the claude.ai artifact link added on 2026-11-27, which opened a different, black "Exploration with AI" deck.
 - **Repository:** https://github.com/nkchaudhary-1/Devfest-Slide
 - **Last reviewed:** 2026-10-19
 - **Classification:** New Experiment (priority Medium)
