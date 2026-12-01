@@ -6,3 +6,4 @@ next-env.d.ts
 content/**/*.mdx
 docs/content-format.md
 docs/monthly-audit.md
+public/demos

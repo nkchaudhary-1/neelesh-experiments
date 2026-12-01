@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Exploration with AI — Google DevFest 2026 workshop deck</title>
+<meta name="description" content="Slide deck for a Google DevFest 2026 workshop: how a non-coder describes an idea to an AI, gets something working, and fixes it. Arrow keys or swipe to move.">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  /* Minimal black deck — white type on pure black, content only. Fixed 1280×720 (16:9) stage scaled to fit. */
+  :root{
+    --bg:#000000; --fg:#F6F6F4; --muted:#8A8A86; --dim:#4E4E4A; --line:#1E1E1C;
+    --sans:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);overflow:hidden}
+  .frame{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
+  .stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;background:var(--bg)}
+
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+    padding:84px 96px 96px;opacity:0;visibility:hidden;transition:opacity .4s ease}
+  .slide.active{opacity:1;visibility:visible}
+  .slide:not(.active){pointer-events:none}
+
+  .anim{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.75,.2,1);transition-delay:calc(var(--i,0) * 70ms)}
+  .slide.active .anim{opacity:1;transform:none}
+
+  .kicker{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:30px}
+  h1{font-weight:300;line-height:1.05;letter-spacing:-.02em;color:var(--fg);text-wrap:balance}
+  h1 b{font-weight:800}
+  .t-xl{font-size:104px}
+  .t-l{font-size:70px}
+  .t-m{font-size:52px}
+  .sub{font-size:27px;font-weight:400;line-height:1.42;color:var(--muted);margin-top:26px;max-width:30ch}
+  .sub b{color:var(--fg);font-weight:600}
+  .foot{position:absolute;left:96px;bottom:60px;font-family:var(--mono);font-size:17px;color:var(--dim);letter-spacing:.04em}
+  .foot b{color:var(--muted);font-weight:500}
+
+  ul{list-style:none;margin:34px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+  li{font-size:29px;font-weight:400;color:var(--fg);line-height:1.3;display:flex;gap:18px;align-items:baseline}
+  li .d{font-family:var(--mono);font-size:17px;color:var(--dim);flex:0 0 auto;transform:translateY(-2px)}
+  li span.s{color:var(--muted);font-size:.82em}
+
+  .big-list li{font-size:64px;font-weight:300;letter-spacing:-.01em}
+  .big-list li b{font-weight:800}
+
+  .prompt{margin-top:34px;max-width:42ch;border-left:2px solid var(--line);padding:4px 0 4px 26px;
+    font-size:26px;line-height:1.55;color:#E4E4E0;font-weight:400}
+
+  .eg{margin-top:30px;font-size:21px;color:var(--muted);line-height:1.5;max-width:48ch}
+  .eg i{font-style:normal;color:var(--fg);font-weight:600}
+  .eg .lab{font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:10px}
+
+  /* HUD */
+  .hud{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;align-items:center;gap:16px;padding:16px 28px;
+    padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .count{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--dim);min-width:6ch}
+  .track{flex:1;height:2px;background:#161614;overflow:hidden}
+  .fill{height:100%;width:0;background:var(--fg);transition:width .4s ease;opacity:.75}
+  .nav{display:flex;gap:7px}
+  .navbtn{width:36px;height:36px;border-radius:9px;border:1px solid #242422;background:#0a0a09;color:var(--muted);font-size:1rem;cursor:pointer;display:grid;place-items:center;transition:.2s}
+  .navbtn:hover{color:var(--fg);border-color:#3a3a37}
+  .navbtn:disabled{opacity:.3;cursor:default}
+
+  @media (prefers-reduced-motion:reduce){.anim{transition:none;opacity:1;transform:none}}
+</style>
+
+<div class="frame">
+<div class="stage" id="stage">
+
+  <!-- 1 -->
+  <section class="slide active">
+    <p class="kicker anim">Google DevFest 2026 · Workshop</p>
+    <h1 class="t-xl anim" style="--i:1">Exploration<br>with <b>AI</b></h1>
+    <p class="sub anim" style="--i:2">I'm a designer who can't really code — and I still built real apps. Today, so will you.</p>
+    <div class="foot anim" style="--i:3"><b>Neelesh Chaudhary</b> — neelesh.one</div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <p class="kicker anim">A bit about me</p>
+    <h1 class="t-l anim" style="--i:1">I'm a designer.<br>Not a coder.</h1>
+    <p class="sub anim" style="--i:2">I worked at Nykaa and Zomato. In my free time I just like making things — and AI finally lets me finish them.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <p class="kicker anim">The big change</p>
+    <h1 class="t-l anim" style="--i:1">I always had ideas.<br>I just couldn't build them.</h1>
+    <p class="sub anim" style="--i:2">Learning to code felt too hard. Now I just describe an idea — and <b>AI builds it.</b></p>
+    <p class="eg anim" style="--i:3"><span class="lab">For example</span>A game I loved as a kid — I finally made it. <i>Spinblade</i>, built in one weekend.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide">
+    <p class="kicker anim">Made with AI, in my free time</p>
+    <h1 class="t-m anim" style="--i:1">A few things I built.</h1>
+    <ul>
+      <li class="anim" style="--i:2"><span class="d">01</span><div>A calmer new-tab page <span class="s">for my browser</span></div></li>
+      <li class="anim" style="--i:3"><span class="d">02</span><div>An app that remembers <span class="s">everything I've explored</span></div></li>
+      <li class="anim" style="--i:4"><span class="d">03</span><div>A spinning-top game <span class="s">you play in the browser</span></div></li>
+      <li class="anim" style="--i:5"><span class="d">04</span><div>My own personal website</div></li>
+    </ul>
+    <div class="foot anim" style="--i:6">You can see them all on my site.</div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <p class="kicker anim">My simple routine</p>
+    <h1 class="t-m anim" style="--i:1">Describe it. Let AI build it. Fix it. Repeat.</h1>
+    <ul>
+      <li class="anim" style="--i:2"><span class="d">1</span><div>Tell the AI your idea, in plain words.</div></li>
+      <li class="anim" style="--i:3"><span class="d">2</span><div>It builds a first version for you.</div></li>
+      <li class="anim" style="--i:4"><span class="d">3</span><div>You try it, say what's off, it fixes it.</div></li>
+    </ul>
+    <p class="eg anim" style="--i:5"><span class="lab">For example</span>You type <i>"make me a tip calculator."</i> You get one. Then <i>"make the buttons bigger"</i> — done.</p>
+    <div class="foot anim" style="--i:6">No special skills. No paid tools needed.</div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <p class="kicker anim">Let's actually make something</p>
+    <h1 class="t-m anim" style="--i:1">Pick one thing to build.</h1>
+    <ul>
+      <li class="anim" style="--i:2"><span class="d">A</span><div>A simple website <span class="s">— like a coffee shop</span></div></li>
+      <li class="anim" style="--i:3"><span class="d">B</span><div>A fun little game <span class="s">— like the dinosaur game</span></div></li>
+      <li class="anim" style="--i:4"><span class="d">C</span><div>A handy tool <span class="s">— like a focus timer</span></div></li>
+    </ul>
+    <div class="foot anim" style="--i:5">Or build whatever you've always wanted.</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <p class="kicker anim">You don't need to pay for anything</p>
+    <h1 class="t-m anim" style="--i:1">Open a free AI. Paste a few lines. Get your thing.</h1>
+    <p class="sub anim" style="--i:2">Gemini, Google AI Studio, ChatGPT or Claude — all free. A phone works fine.</p>
+    <p class="eg anim" style="--i:3"><span class="lab">Not sure what to paste?</span>Here are three you can copy word-for-word →</p>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide">
+    <p class="kicker anim">Just copy-paste this · 01</p>
+    <h1 class="t-m anim" style="--i:1">Make a website</h1>
+    <p class="prompt anim" style="--i:2">"Make me a one-page website for a coffee shop — a nice heading, a short menu with prices, and a button. Make it warm and modern, and work on a phone. Give me one file I can open in my browser."</p>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide">
+    <p class="kicker anim">Just copy-paste this · 02</p>
+    <h1 class="t-m anim" style="--i:1">Make a game</h1>
+    <p class="prompt anim" style="--i:2">"Make me a simple game like the Chrome dinosaur one — press space to jump over things, keep a score, and restart when I lose. Keep it dark and clean. Give me one file I can open in my browser."</p>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide">
+    <p class="kicker anim">Just copy-paste this · 03</p>
+    <h1 class="t-m anim" style="--i:1">Make a timer</h1>
+    <p class="prompt anim" style="--i:2">"Make me a focus timer — 25 minutes of work, then a 5-minute break, with start, pause and reset buttons. Keep it calm and simple with big numbers. Give me one file I can open in my browser."</p>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide">
+    <p class="kicker anim">If you remember three things</p>
+    <ul class="big-list">
+      <li class="anim" style="--i:1"><b>You can build it.</b></li>
+      <li class="anim" style="--i:2"><b>Start small.</b></li>
+      <li class="anim" style="--i:3"><b>It's free.</b></li>
+    </ul>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide">
+    <p class="kicker anim">Now it's your turn</p>
+    <h1 class="t-l anim" style="--i:1">Go make one small thing this week.</h1>
+    <p class="sub anim" style="--i:2">Then message me what you made — even if it's a mess.</p>
+    <div class="foot anim" style="--i:3"><b>neelesh.one</b> · after office hours · in/nkchaudhary01</div>
+  </section>
+
+</div>
+</div>
+
+<div class="hud">
+  <span class="count" id="count">01 / 12</span>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div class="nav">
+    <button class="navbtn" id="prev" aria-label="Previous">‹</button>
+    <button class="navbtn" id="next" aria-label="Next">›</button>
+    <button class="navbtn" id="fs" aria-label="Fullscreen">⛶</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById("stage"),root=document.documentElement;
+  var slides=[].slice.call(document.querySelectorAll(".slide")),total=slides.length,i=0;
+  var countEl=document.getElementById("count"),fillEl=document.getElementById("fill");
+  var prevB=document.getElementById("prev"),nextB=document.getElementById("next");
+  function pad(n){return n<10?"0"+n:""+n;}
+  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+  addEventListener("resize",fit);fit();
+  function show(n){
+    n=Math.max(0,Math.min(total-1,n));
+    if(slides[i])slides[i].classList.remove("active");
+    i=n;slides.forEach(function(s,x){s.inert=x!==i;});slides[i].classList.add("active");
+    countEl.textContent=pad(i+1)+" / "+pad(total);fillEl.style.width=((i+1)/total*100)+"%";
+    prevB.disabled=i===0;nextB.disabled=i===total-1;
+  }
+  function go(d){show(i+d);}
+  addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();go(1);}
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(-1);}
+    else if(e.key==="Home")show(0);else if(e.key==="End")show(total-1);
+    else if(e.key==="f"||e.key==="F")fs();
+  });
+  prevB.onclick=function(){go(-1);};nextB.onclick=function(){go(1);};
+  function fs(){try{if(!document.fullscreenElement)root.requestFullscreen().catch(function(){});else document.exitFullscreen();}catch(e){}}
+  document.getElementById("fs").onclick=fs;
+  var sx=0,sy=0;
+  addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);},{passive:true});
+  show(0);
+})();
+</script>
+
+</body>
+</html>
